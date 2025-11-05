@@ -45,7 +45,7 @@ fun PriorityBadgeDemo() {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
-            text = "Componente PriorityBadge",
+            text = "Componente-PriorityBadge",
             style = MaterialTheme.typography.titleLarge
         )
 
