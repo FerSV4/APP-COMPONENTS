@@ -14,11 +14,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.componentesapp.ui.theme.ComponentesAPPTheme
-import com.example.componentesapp.ui.components.PriorityBadge
-import com.example.componentesapp.ui.components.Priority
+import com.example.componentesapp.ui.components.InfoCard
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,7 +28,7 @@ class MainActivity : ComponentActivity() {
             ComponentesAPPTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Surface(modifier = Modifier.padding(innerPadding)) {
-                        PriorityBadgeDemo()
+                        InfoCardDemo()
                     }
                 }
             }
@@ -37,29 +37,37 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun PriorityBadgeDemo() {
+fun InfoCardDemo() {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
-            text = "Componente-PriorityBadge",
+            text = "InfoCard",
             style = MaterialTheme.typography.titleLarge
         )
 
-        PriorityBadge(priority = Priority.BAJA)
-        PriorityBadge(priority = Priority.NORMAL)
-        PriorityBadge(priority = Priority.ALTA)
-        PriorityBadge(priority = Priority.CRITICA)
+        InfoCard(
+            title = "Indicaciones de uso",
+            description = "Organiza tus tareas, actualmente tienes 0 tareas registradas."
+        )
+
+
+        InfoCard(
+            title = "Recordatorio Importante",
+            description = "Recuerda que la cuota 7 venció en el mes de julio.",
+            backgroundColor = Color(0xFFFFF3E0),
+            iconTint = Color(0xFFE65100)
+        )
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun PreviewPriorityBadge() {
+fun InfoCardPreview() {
     ComponentesAPPTheme {
-        PriorityBadgeDemo()
+        InfoCardDemo()
     }
 }
